@@ -128,7 +128,7 @@ def verify_otp_view(request):
             'username': request.user.username,
             'otp': otp,
             # Replace with your live Render static logo URL (must be public HTTPS)
-            'logo_url': 'https://rincart.onrender.com/static/images/logo.png',
+            'logo_url': 'https://raw.githubusercontent.com/nihalyp/Rincart/refs/heads/main/rincart.png',
         }
 
         html_message = render_to_string('otp_email.html', context)
