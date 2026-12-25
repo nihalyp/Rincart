@@ -165,26 +165,26 @@ Cancellation Confirmed — RinCart
                 <div class="d-flex align-items-center gap-3">
                     
                     <div class="product-img-wrap bg-body-tertiary d-flex align-items-center justify-content-center">
+                    
                         {% if product.image.url %}
                             <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        {% elif item.product.image.url %}
-                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
                         {% else %}
                             <i class="bi bi-box-seam text-secondary fs-3"></i>
                         {% endif %}
-                    </div>
 
+                    </div>
+                    <!-- Lines 177–186 -->
                     <div class="flex-grow-1" style="min-width: 0;">
-                        <h6 class="fw-bold mb-1 text-truncate" title="{{ product.name|default:item.product.name }}">
-                            {{ product.name|default:item.product.name }}
+                        <h6 class="fw-bold mb-1 text-truncate" title="{{ product.name }}">
+                            {{ product.name }}
                         </h6>
-                        
+                    
                         <div class="d-flex align-items-center gap-2 mb-1">
-                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">
-                                Qty: {{ quantity|default:item.quantity|default:1 }}
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-2 py-0.5" style="font-size: ...">
+                                Qty: {{ quantity|default:1 }}
                             </span>
                         </div>
-
+                        
                         <span class="fw-extrabold text-danger small">
                             Amount: ₹{% if price %}{{ price|floatformat:2 }}{% elif item.final_amount %}{{ item.final_amount|floatformat:2 }}{% else %}{{ product.price|floatformat:2 }}{% endif %}
                         </span>
