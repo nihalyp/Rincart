@@ -225,12 +225,18 @@ Confirm Cancellation — RinCart
                 {% endif %}
             </div>
             <div style="min-width: 0;" class="flex-grow-1">
-               <h6 class="fw-bold mb-0 text-truncate small" title="{{ order.product.name|default:order.items.first.product.name }}">
-                  {{ order.product.name|default:order.items.first.product.name }}
-               </h6>
-               <span class="text-secondary" style="font-size: 0.75rem;">
-                  Order ID: #{{ order.id }} • Qty: {{ order.quantity|default:order.items.first.quantity|default:1 }}
-               </span>
+               <h6 class="fw-bold mb-0 text-truncate small" title="{% if order.product %}{{ order.product.name }}{% endif %}">
+                    {% if order.product %}
+                        {{ order.product.name }}
+                    {% else %}
+                        Product Unavailable
+                    {% endif %}
+                </h6>
+                
+                <span class="text-secondary" style="font-size: 0.75rem;">
+                    Order ID: #{{ order.id }} • Qty: {{ order.quantity|default:1 }}
+                </span>
+
             </div>
          </div>
          {% else %}
