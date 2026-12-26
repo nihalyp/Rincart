@@ -64,7 +64,7 @@ source venv/bin/activate
 ```
 ## 3. Install Dependencies
 
-#All required packages (including django-allauth, django-cloudinary-storage, anymail, and whitenoise) are pre-configured in the requirements file. Install them with:
+### All required packages (including django-allauth, django-cloudinary-storage, anymail, and whitenoise) are pre-configured in the requirements file. Install them with:
 ```bash
 pip install -r requirements.txt
 ```
