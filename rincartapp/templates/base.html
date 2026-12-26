@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} RinCart — Premium Shopping Experience {% endblock %}</title>
+    
+    <!-- 🔤 Google Fonts (Outfit & Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 🎨 Modern CSS Frameworks & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/nihalyp/Rincart/refs/heads/main/Rincart.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/nihalyp/Rincart/refs/heads/main/Rincart.png">
+    {% load static %}
+
+    
+<style>
+    :root {
+        /* Color Palette */
+        --brand-gold: #ffb703;
+        --brand-gold-glow: rgba(255, 183, 3, 0.35);
+        --brand-gradient: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+        --brand-dark-gradient: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+        
+        /* Theme Surfaces */
+        --bg-light: #f8fafc;
+        --bg-dark: #030712;
+        --card-light: #ffffff;
+        --card-dark: #0b0f19;
+        
+        --glass-light: rgba(255, 255, 255, 0.75);
+        --glass-dark: rgba(11, 15, 25, 0.75);
+        --glass-border-light: rgba(226, 232, 240, 0.8);
+        --glass-border-dark: rgba(255, 255, 255, 0.08);
+
+        --text-main-light: #0f172a;
+        --text-main-dark: #f8fafc;
+
+        --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-main-light);
+        transition: var(--transition-smooth);
+        overflow-x: hidden;
+    }
+
+    [data-bs-theme="dark"] body {
+        background-color: var(--bg-dark) !important;
+        color: var(--text-main-dark) !important;
+    }
+
+    /* 🌟 Typography Headings Override */
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+        font-family: 'Outfit', sans-serif;
+    }
+
+    /* 💎 Glassmorphic Main Navbar */
+    .navbar-custom {
+        background: rgba(15, 23, 42, 0.92) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+        transition: var(--transition-smooth);
+        z-index: 1030;
+    }
+
+    .navbar-brand {
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: linear-gradient(135deg, #ffffff 30%, var(--brand-gold) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: var(--transition-smooth);
+    }
+
+    .navbar-brand:hover {
+        transform: translateY(-1px);
+    }
+
+    /* Lightning Bolt Micro-Animation */
+    .animate-bolt {
+        display: inline-block;
+        color: var(--brand-gold);
+        animation: pulseGlow 2.2s infinite var(--ease-out-back);
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% {
+            transform: scale(1) rotate(0deg);
+            filter: drop-shadow(0 0 2px var(--brand-gold-glow));
+        }
+        50% {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 12px var(--brand-gold));
+        }
+    }
+
+    /* 🚀 Dynamic Search Bar */
+    .search-box-wrapper {
+        position: relative;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 99px;
+        padding: 3px;
+        transition: var(--transition-smooth);
+    }
+
+    .search-box-wrapper:focus-within {
+        background: #ffffff;
+        border-color: var(--brand-gold);
+        box-shadow: 0 0 25px var(--brand-gold-glow);
+        transform: scale(1.01);
+    }
+
+    .search-box-wrapper .form-control {
+        background: transparent !important;
+        border: none !important;
+        color: #ffffff;
+        font-size: 0.9rem;
+        padding-left: 1.25rem;
+    }
+
+    .search-box-wrapper:focus-within .form-control {
+        color: #0f172a !important;
+    }
+
+    .search-box-wrapper .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        transition: var(--transition-smooth);
+    }
+
+    .search-box-wrapper:focus-within .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .btn-search-glow {
+        background: var(--brand-gradient);
+        color: #0f172a;
+        font-weight: 700;
+        border-radius: 99px !important;
+        padding: 0.5rem 1.25rem;
+        border: none;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 12px rgba(251, 133, 0, 0.3);
+    }
+
+    .btn-search-glow:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 18px rgba(251, 133, 0, 0.5);
+    }
+
+    /* 🎯 Navigation Pills */
+    .custom-nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 0.55rem 1.1rem !important;
+        border-radius: 99px;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .custom-nav-link:hover {
+        color: #ffffff !important;
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-2px);
+    }
+
+    .custom-nav-link.active {
+        color: #0f172a !important;
+        background: var(--brand-gradient) !important;
+        box-shadow: 0 4px 15px var(--brand-gold-glow);
+    }
+
+    /* 🌓 Dark Mode Floating Toggle Button */
+    .theme-toggle-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: var(--brand-gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        transition: var(--transition-smooth);
+        cursor: pointer;
+    }
+
+    .theme-toggle-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(18deg) scale(1.08);
+        box-shadow: 0 0 15px var(--brand-gold-glow);
+    }
+
+    /* 🏷️ Sub-Navbar Category Stickers (Ribbon) */
+    .category-ribbon {
+        background: rgba(11, 15, 25, 0.98);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 1010;
+    }
+
+    .category-chip {
+        padding: 0.5rem 1.1rem;
+        border-radius: 99px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(5px);
+        white-space: nowrap;
+    }
+
+    .category-chip:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+        filter: brightness(1.2);
+    }
+
+    /* 👤 Elevated User Profile & Dropdown */
+    .profile-avatar-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--brand-gradient);
+        color: #0f172a;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px var(--brand-gold-glow);
+        transition: var(--transition-smooth);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-avatar-btn:hover {
+        transform: scale(1.08);
+    }
+
+    .dropdown-menu-custom {
+        background: rgba(15, 23, 42, 0.95) !important;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+        padding: 0.75rem;
+        animation: fadeInDown 0.25s var(--ease-out-back);
+        z-index: 1050 !important;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-menu-custom .dropdown-item {
+        color: rgba(255, 255, 255, 0.8);
+        border-radius: 10px;
+        padding: 0.6rem 1rem;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: var(--transition-smooth);
+    }
+
+    .dropdown-menu-custom .dropdown-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        transform: translateX(4px);
+    }
+
+    /* 📱 Advanced Mobile Responsive Layout */
+    @media (max-width: 991.98px) {
+        .navbar-custom .container-fluid {
+            display: grid !important;
+            grid-template-areas:
+                "logo profile"
+                "search search"
+                "menu menu";
+            grid-template-columns: 1fr auto;
+            gap: 0.85rem !important;
+        }
+
+        .navbar-brand { grid-area: logo; }
+        .profile-wrapper { 
+            grid-area: profile; 
+            justify-self: end; 
+            position: relative;
+        }
+        .search-wrapper { grid-area: search; width: 100%; }
+        .nav-menu-wrapper { grid-area: menu; justify-content: center; width: 100%; }
+
+        .category-ribbon {
+            top: 0;
+        }
+
+        .custom-nav-link {
+            padding: 0.45rem 0.8rem !important;
+            font-size: 0.8rem;
+        }
+    }
+
+    /* 🔻 Premium Dark Footer */
+    footer {
+        background: var(--brand-dark-gradient) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: #94a3b8;
+        position: relative;
+        overflow: hidden;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--brand-gold), transparent);
+    }
+
+    .footer-link {
+        color: #94a3b8;
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+        display: inline-block;
+    }
+
+    .footer-link:hover {
+        color: var(--brand-gold);
+        transform: translateX(4px);
+    }
+</style>
+
+
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- 🌟 Glassmorphic Navigation Header -->
+    <nav class="navbar navbar-dark navbar-custom sticky-top py-2.5 px-2 px-md-4">
+        <div class="container-fluid align-items-center">
+            
+            <!-- 1. Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="/">
+                <i class="fa-solid fa-bolt animate-bolt"></i>
+                <span>RinCart</span>
+            </a>
+
+            <!-- 2. Profile / Sign In Area -->
+            <div class="profile-wrapper d-flex align-items-center">
+                {% if user.is_authenticated %}
+                    <div class="dropdown">
+                        <a class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-light" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-avatar-btn">
+                                {% if user.first_name %}{{ user.first_name|slice:":1" }}{% else %}{{ user.username|slice:":1" }}{% endif %}
+                            </div>
+                        </a>
+                        
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom mt-2 shadow-lg">
+                            <li class="px-3 py-2 border-bottom border-secondary border-opacity-25 mb-1">
+                                <span class="d-block small text-muted">Logged in as</span>
+                                <strong class="text-white d-block text-truncate" style="max-width: 170px;">
+                                    {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %}
+                                </strong>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="{% url 'user_account' %}">
+                                    <i class="bi bi-person-circle text-warning"></i> My Account
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                            <li>
+                                <a class="dropdown-item text-danger d-flex align-items-center gap-2 fw-semibold" href="/accounts/logout/">
+                                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <a class="btn btn-search-glow btn-sm px-4 fw-bold" href="{% url 'sign_in' %}">Sign In</a>
+                {% endif %}
+            </div>
+
+            <!-- 3. Dynamic Center Menu Items -->
+            <div class="nav-menu-wrapper">
+                <ul class="navbar-nav d-flex flex-row align-items-center gap-1 gap-md-2 m-0 list-unstyled">
+                    <li class="nav-item">
+                        <a class="custom-nav-link active text-decoration-none" href="{% url 'home' %}" title="Home">
+                            <i class="fa-solid fa-house"></i>
+                            <span class="d-none d-lg-inline">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="custom-nav-link text-decoration-none" href="{% url 'view_deals' %}" title="Deals">
+                            <i class="fa-solid fa-fire-flame-curved text-danger"></i>
+                            <span class="d-none d-lg-inline">Deals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="custom-nav-link text-decoration-none" href="{% url 'cart_view' %}" title="Cart">
+                            <i class="fa-solid fa-bag-shopping text-success"></i>
+                            <span class="d-none d-lg-inline">Cart</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="custom-nav-link text-decoration-none" href="{% url 'become_seller' %}" title="Become a Seller">
+                            <i class="bi bi-shop text-warning"></i>
+                            <span class="d-none d-lg-inline">Become a Seller</span>
+                        </a>
+                    </li>
+                    
+                    <!-- Dark Mode Floating Button -->
+                    <li class="nav-item ms-1">
+                        <button class="theme-toggle-btn" id="darkModeToggle" type="button" aria-label="Toggle Dark Mode">
+                            <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 4. Global Floating Search Bar -->
+            <div class="search-wrapper mx-0 mx-lg-3">
+                <form action="{% url 'search_products' %}" method="GET" class="m-0">
+                    <div class="search-box-wrapper d-flex align-items-center">
+                        <input type="text" name="q" class="form-control" placeholder="Search dresses, tech, essentials..." required>
+                        <button class="btn btn-search-glow" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- 🏷️ Sub-Navbar Interactive Category Badges -->
+    <div class="category-ribbon py-2">
+        <div class="container-fluid px-2 px-md-4">
+            <div class="d-flex align-items-center gap-2 overflow-x-auto justify-content-start justify-content-md-center py-1 text-nowrap" style="scrollbar-width: none;">
+                
+                <a href="{% url 'fashion_page' %}" class="category-chip bg-danger-subtle text-danger">
+                    <i class="fa-solid fa-shirt"></i> Fashion & Styles
+                </a>
+                <a href="{% url 'mobile_page' %}" class="category-chip bg-primary-subtle text-primary">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Smartphones
+                </a>
+                <a href="{% url 'beauty_page' %}" class="category-chip bg-success-subtle text-success">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Beauty & Glow
+                </a>
+                <a href="{% url 'electronics_page' %}" class="category-chip bg-info-subtle text-info">
+                    <i class="fa-solid fa-laptop"></i> Electronics
+                </a>
+                <a href="{% url 'home_appliances_page' %}" class="category-chip bg-warning-subtle text-warning">
+                    <i class="fa-solid fa-blender"></i> Appliances
+                </a>
+                <a href="{% url 'toys_page' %}" class="category-chip bg-secondary-subtle text-light">
+                    <i class="fa-solid fa-gamepad"></i> Toys & Gaming
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 📦 Main Dynamic Section -->
+    <main class="flex-grow-1">
+        {% block content %}
+        <div class="container my-5">
+            <div class="p-5 rounded-4 text-center shadow-lg border border-secondary border-opacity-10 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,183,3,0.05) 0%, rgba(251,133,0,0.05) 100%);">
+                <h1 class="display-4 fw-extrabold mb-3">Welcome to <span style="background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">RinCart</span></h1>
+                <p class="lead text-muted max-w-2xl mx-auto">Experience lightning-fast shopping with curated deals, premium collections, and instant checkout.</p>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <!-- 🛍️ Ultra Premium Dark Footer -->
+    <footer class="pt-5 pb-4 mt-auto">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                
+                <!-- Brand Spotlight -->
+                <div class="col-12 col-md-4">
+                    <a class="navbar-brand d-inline-flex align-items-center gap-2 mb-3" href="/">
+                        <i class="fa-solid fa-bolt animate-bolt"></i> RinCart
+                    </a>
+                    <p class="small text-white mb-0" style="max-width: 330px; line-height: 1.7;">
+                        Redefining online shopping through fast performance, verified sellers, and smooth user experience.
+                    </p>
+                </div>
+
+                <!-- Navigation Group 1 -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="text-uppercase fw-bold text-white mb-3 small tracking-wider" style="letter-spacing: 1px;">Company</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+                        <li><a href="{% url 'about' %}" class="footer-link">About Us</a></li>
+                        <li><a href="{% url 'contact' %}" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Navigation Group 2 -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="text-uppercase fw-bold text-white mb-3 small tracking-wider" style="letter-spacing: 1px;">Customer Care</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+                        <li><a href="{% url 'user_account' %}" class="footer-link">Your Account</a></li>
+                        <li><a href="{% url 'return_policy' %}" class="footer-link">Returns & Refunds</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <hr class="my-4 border-secondary opacity-25">
+            
+            <div class="row align-items-center">
+                <div class="col text-center">
+                    <p class="mb-0 small text-white">&copy; 2026 RinCart Inc. Designed for pure performance.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Theme Toggle Controller
+        const toggleBtn = document.getElementById('darkModeToggle');
+        const themeIcon = document.getElementById('darkModeIcon');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', savedTheme);
+        updateButton(savedTheme);
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateButton(newTheme);
+        });
+
+        function updateButton(theme) {
+            themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill text-warning';
+        }
+
+        // Wishlist AJAX Interactor
+        document.querySelectorAll('.wishlist-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const itemId = this.getAttribute('data-item-id');
+                const icon = this.querySelector('i');
+                
+                fetch(`/toggle-wishlist/${itemId}/`, {
+                    method: 'GET',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'added') {
+                        icon.className = 'bi bi-heart-fill text-danger';
+                    } else if (data.status === 'removed') {
+                        icon.className = 'bi bi-heart text-secondary';
+                    }
+                })
+                .catch(err => console.error('Wishlist Action Error:', err));
+            });
+        });
+    </script>
+</body>
+</html>
+
