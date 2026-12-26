@@ -40,33 +40,38 @@ During the deployment and production setup phase, several critical production-le
 
 ---
 
-## 💻 Local Setup & Installation
+# 💻 Local Setup & Installation
 
 Follow these steps to get the project running on your local machine for evaluation or development:
 
-### 1. Clone the Repository
+## 1. Clone the Repository
 ```bash
-git clone [https://github.com/nihalyp/RinCart.git](https://github.com/nihalyp/RinCart.git)
+git clone https://github.com/nihalyp/RinCart.git
 cd RinCart
 ```
-### 2. Set Up a Virtual Environment
+## 2. Set Up a Virtual Environment
 ```bash
 python -m venv venv
+```
 
-# On Windows:
+### On Windows
+```bash
 venv\Scripts\activate
-
-# On Mac/Linux:
+```
+### On Mac/Linux
+```bash
 source venv/bin/activate
 ```
-### 3. Install Dependencies
-```bash
+## 3. Install Dependencies
+
 #All required packages (including django-allauth, django-cloudinary-storage, anymail, and whitenoise) are pre-configured in the requirements file. Install them with:
+```bash
 pip install -r requirements.txt
 ```
-### 4. Environment Variables Configuration (.env)
+## 4. Environment Variables Configuration (.env)
+### Create a file named .env in the root directory (the same directory where manage.py exists) and populate it with your configuration credentials:
+
 ```plaintext 
-# Create a file named .env in the root directory (the same directory where manage.py exists) and populate it with your configuration credentials:
 SECRET_KEY="your-django-secret-key"
 DATABASE_URL="your-postgresql-database-url"
 BREVO_API_KEY="your-brevo-api-key"
@@ -74,12 +79,12 @@ CLOUDINARY_CLOUD_NAME="your-cloudinary-cloud-name"
 CLOUDINARY_API_KEY="your-cloudinary-api-key"
 CLOUDINARY_API_SECRET="your-cloudinary-api-secret"
 ```
-### 5. Apply Migrations & Collect Static Files
+## 5. Apply Migrations & Collect Static Files
 ```bash
 python manage.py migrate
 python manage.py collectstatic --noinput
 ```
-### 6. Start the Local Server
+## 6. Start the Local Server
 ```bash
 python manage.py runserver
 ```
