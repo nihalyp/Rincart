@@ -94,4 +94,3 @@ python manage.py runserver
 
 ## 🌐 Live Demo
 **Experience the live application hosted on Render here:** [rincart.onrender.com](https://rincart.onrender.com/)
-# rincart-ecom
